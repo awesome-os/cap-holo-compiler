@@ -1,0 +1,25 @@
+{
+  "name": "@awesome-os/cap-holo-compiler",
+  "version": "0.0.0-te2175b1c.b554130c.b7f46f92.0",
+  "type": "module",
+  "description": "Self-contained Holo compiler capability extracted from intersections/holo-compiler: CAS v11 store, lockfile generator/verifier, C11 launcher stub packager, named-pipe daemon, cross-language effect system, sub-TU splicer, and arithmetic SSA-to-WASM kernel emitter.",
+  "exports": {
+    ".": "./src/index.mts",
+    "./capability": "./src/capability.mts",
+    "./cas-v11-store": "./src/cas-v11-store.mts",
+    "./lockfile": "./src/lockfile.mts",
+    "./compile-exe": "./src/compile-exe.mts",
+    "./daemon": "./src/daemon.mts",
+    "./effect-system": "./src/effect-system.mts",
+    "./effect-types": "./src/effect-types.mts",
+    "./sub-tu-splicer": "./src/sub-tu-splicer.mts",
+    "./stealify-ssa": "./src/stealify-ssa.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "Apache-2.0"
+}

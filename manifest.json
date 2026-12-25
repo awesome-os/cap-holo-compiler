@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.cap-holo-compiler",
+  "name": "Awesome-OS Holo Compiler Capability",
+  "version": "0.0.0-te2175b1c.b554130c.b7f46f92.0",
+  "license": "Apache-2.0",
+  "author": "awesome-os",
+  "description": "Self-contained zero-npm-dependency Holo compiler primitives extracted from intersections/holo-compiler (Gap #2 from awesome-os#105): CasV11Store, lockfile v3, C11 launcher stub packager (ghost/standalone), named-pipe daemon & B8G_ARENA_V1 frames, cross-language effect system, sub-TU splicer, and arithmetic SSA-to-WASM kernel emitter.",
+  "kinds": [
+    "toolchain",
+    "library"
+  ],
+  "isolation": "section",
+  "zone": "toolchain",
+  "plane": "core",
+  "specialize": false,
+  "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+  "provides": [
+    "holo.openCasStore",
+    "holo.generateLockfile",
+    "holo.verifyLockfile",
+    "holo.hydrateFromLockfile",
+    "holo.compileToExecutable",
+    "holo.startDaemon",
+    "holo.executionContextToAllowedEffects",
+    "holo.checkModuleEffects",
+    "holo.createSubTuCasIndex",
+    "holo.computeSplicePlan",
+    "holo.spliceModule",
+    "holo.compileStealifyToCasV11"
+  ],
+  "requires": [],
+  "entryPoints": {
+    "main": "src/index.mts",
+    "capability": "src/capability.mts"
+  },
+  "triplet": {
+    "abi": "e2175b1c",
+    "signature": "b554130c",
+    "impl": "b7f46f92"
+  }
+}

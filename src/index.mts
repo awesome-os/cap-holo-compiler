@@ -1,0 +1,197 @@
+/**
+ * @file src/index.mts
+ * @description Public exports for `@awesome-os/cap-holo-compiler`.
+ *
+ * Self-contained extraction of the verified, zero-npm-dependency modules from
+ * `intersections/holo-compiler` (`erasableSyntaxOnly: true`, Node 24+).
+ *
+ * Note on scope:
+ * - `compile-exe.mts` compiles a C11 launcher stub (`ghost` / `standalone`)
+ *   that embeds or looks up the JS/TS payload in `CasV11Store` and executes it
+ *   via a Node runtime; it is NOT a JS→native AOT compiler.
+ * - `stealify-ssa.mts` parses a typed arithmetic subset and emits arithmetic
+ *   WebAssembly kernel modules; it is NOT a general-purpose JS/TS→WASM compiler.
+ */
+
+export {
+  HOLO_COMPILER_CONTEXT,
+  type ToolchainKind,
+  type ExecutionBoundary,
+  type DisplayContext,
+  type LifetimePolicy,
+  type IpcTransport,
+  type LocalityZone,
+  type PersonaPlane,
+  type CapabilityContext,
+  type ExecutionContext,
+} from "./effect-types.mts";
+
+export {
+  CAS_V11_VERSION,
+  CasV11Store,
+  resolveUnifiedCasRoot,
+  sha512Hex,
+  casBlobPath,
+  type CasV11BlobKind,
+  type PutBlobOptions,
+  type PutBlobResult,
+  type BlobRecord,
+  type ProjectRecord,
+  type LinkBlobResult,
+  type CasV11KindStats,
+  type CasV11Stats,
+  type CasV11StoreOptions,
+} from "./cas-v11-store.mts";
+
+export {
+  B8G_ABI_MAGIC_V3,
+  B8G_ABI_MAGIC_V3_HEX,
+  B8G_EXE_FOOTER_MAGIC,
+  B8G_EXE_FOOTER_BYTES,
+  buildStandaloneFooter,
+  parseStandaloneFooter,
+  compileToExecutable,
+  type CompileExeMode,
+  type CompileExeOptions,
+  type CompileExeResult,
+  type StandaloneFooter,
+} from "./compile-exe.mts";
+
+export {
+  HOLO_LOCKFILE_SCHEMA,
+  HOLO_LOCKFILE_VERSION,
+  HOLO_LOCKFILE_FILENAME,
+  ORG_LOCKFILE_FILENAMES,
+  formatV11RelativeBlobPath,
+  generateHoloLockfile,
+  walkLockfileBottomUp,
+  verifyHoloLockfile,
+  hydrateFromLockfile,
+  writeHoloLockfile,
+  readHoloLockfile,
+  readLockfileVersion,
+  writeOrUpgradeLockfile,
+  migrateLockfileDocument,
+  migrateLockfilesInDirectory,
+  verifyLockfilesInDirectory,
+  type HoloLockfileNodeKind,
+  type HoloLockfileNodeInput,
+  type HoloLockfileNode,
+  type HoloCompilerLockfile,
+  type GenerateHoloLockfileOptions,
+  type LockfileVerificationIssue,
+  type LockfileVerificationResult,
+  type HydratedLockfileEntry,
+  type LockfileHydrationResult,
+  type WriteOrUpgradeLockfileResult,
+  type DirectoryLockfileMigrationEntry,
+  type DirectoryLockfileMigrationResult,
+  type DirectoryLockfileVerifyEntry,
+  type DirectoryLockfileVerifyResult,
+} from "./lockfile.mts";
+
+export {
+  B8G_ARENA_V1_VERSION,
+  B8G_HOLO_ARENA_ALIGNMENT,
+  B8G_HOLO_ARENA_HEADER_BYTES,
+  HOLO_DAEMON_COMPILER_VERSION,
+  HOLO_DAEMON_TOOLCHAINS,
+  HOLO_TOOLCHAIN_IDS,
+  HOLO_ARENA_FLAGS,
+  B8G_HOLO_ARENA_HEADER,
+  defaultHoloPipePath,
+  alignTo64,
+  encodeHoloArenaFrame,
+  decodeHoloArenaFrame,
+  startHoloDaemon,
+  HoloDaemonClient,
+  type HoloDaemonToolchain,
+  type HoloArenaFrameInput,
+  type HoloArenaFrame,
+  type HoloDaemonMethod,
+  type HoloDaemonRequestEnvelope,
+  type HoloDaemonResponseEnvelope,
+  type HoloDaemonCompileParams,
+  type HoloDaemonCompileHookOutput,
+  type HoloDaemonCompileResult,
+  type HoloDaemonPingResult,
+  type HoloToolchainSessionStats,
+  type HoloDaemonStats,
+  type HoloDaemonFlushResult,
+  type HoloDaemonShutdownResult,
+  type HoloDaemonOptions,
+  type HoloDaemonHandle,
+  type HoloDaemonClientOptions,
+} from "./daemon.mts";
+
+export {
+  EffectBit,
+  ALL_EFFECTS_MASK,
+  effectMaskToNames,
+  namesToEffectMask,
+  effectMaskToU64,
+  u64ToEffectMask,
+  executionContextToAllowedEffects,
+  extractDeclaredEffects,
+  checkModuleEffects,
+  type EffectToolchainKind,
+  type EffectBitKey,
+  type EffectMask,
+  type EffectName,
+  type EffectAnnotation,
+  type InferredEffectHit,
+  type ExtractedEffects,
+  type EffectModuleUnit,
+  type EffectHandlerBinding,
+  type EffectDiagnosticCode,
+  type EffectDiagnostic,
+  type UnitEffectSummary,
+  type ModuleEffectCheckResult,
+} from "./effect-system.mts";
+
+export {
+  DEFAULT_SUB_TU_TARGETS,
+  B8G_SPLICE_MAGIC,
+  sha256Hex,
+  computeSubTuCasKey,
+  splitModuleItems,
+  SubTuCasIndex,
+  computeSplicePlan,
+  decodeSplicedModule,
+  spliceModule,
+  type SubTuToolchain,
+  type SubTuItemKind,
+  type SubTuDirtyReason,
+  type SubTuItem,
+  type SubTuCasKey,
+  type SubTuChunkMetadata,
+  type SubTuCachedChunk,
+  type SubTuCasIndexOptions,
+  type SubTuCasStats,
+  type SplicePlanOptions,
+  type SplicePlan,
+  type SubTuCompileContext,
+  type CompileItemFn,
+  type SplicedChunkEntry,
+  type SpliceResult,
+  type DecodedSplicedModule,
+} from "./sub-tu-splicer.mts";
+
+export {
+  parseTypedFunction,
+  runEscapeAndSsaPasses,
+  emitWasmModule,
+  compileStealifyToCasV11,
+  type WasmValType,
+  type BinaryOp,
+  type UnaryOp,
+  type EscapeClass,
+  type ExprNode,
+  type ParamNode,
+  type ConstBindingNode,
+  type ParsedFunctionAst,
+  type SsaOp,
+  type EscapeSummaryEntry,
+  type SsaFunction,
+  type StealifyCasCompileResult,
+} from "./stealify-ssa.mts";
