@@ -1,0 +1,18 @@
+name: Baseline Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    uses: awesome-os/maintenance-workflows/.github/workflows/baseline-gate.yml@main
+    with:
+      setup_zig: true
+      zig_version: '0.14.0'
